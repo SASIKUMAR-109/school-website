@@ -90,5 +90,10 @@
   "step2Body": "Your details reach the school on WhatsApp.",
   "step3Title": "We contact you",
   "step3Body": "The school team checks your details and contacts you with the next steps."
+},
+"Events": {
+  "title": "School Events",
+  "intro": "A glimpse of our recent activities, celebrations and achievements.",
+  "empty": "No events to show yet. Please check back soon."
 }
 } 
