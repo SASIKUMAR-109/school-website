@@ -10,8 +10,15 @@ export default async function AdminEventsPage() {
       <Link href="/admin" className="text-sm font-semibold text-primary hover:underline">
         ← Back to dashboard
       </Link>
-
-      <h1 className="mt-4 text-2xl font-bold text-primary">Events</h1>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-primary">Events</h1>
+        <Link
+          href="/admin/events/new"
+          className="rounded-lg bg-green-800 px-4 py-2 text-sm font-semibold text-white hover:bg-green-900"
+        >
+          Add event
+        </Link>
+      </div>
 
       {events.length === 0 ? (
         <p className="mt-6 text-text-muted">No events yet.</p>
