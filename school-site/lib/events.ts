@@ -31,3 +31,13 @@ export async function getAllEventsForAdmin() {
   ORDER BY sort_order, created_at DESC
 `) as AdminEventRow[];
 }
+
+export async function getEventById(id: number) {
+  const rows = (await sql`
+    SELECT id, title_en, title_te, image_url, image_alt_en, image_alt_te,
+           event_date::text AS event_date, icon, category, status, sort_order
+    FROM events
+    WHERE id = ${id}
+  `) as AdminEventRow[];
+  return rows[0] ?? null;
+}
