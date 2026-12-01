@@ -2,6 +2,7 @@ import { getTranslations,getLocale } from "next-intl/server";
 import PageHeader from "@/components/PageHeader";
 import EventCard from "@/components/EventCard";
 import { getPublishedEvents } from "@/lib/events";
+import { cardImage } from "@/lib/cloudinary";
 
 export default async function EventsPage(){
   const locale =await getLocale()
@@ -31,7 +32,7 @@ export default async function EventsPage(){
             {events.map((event) => (
               <EventCard
                 key={event.id}
-                image={event.image_url}
+                image={cardImage(event.image_url)}
                 alt={isTe ? event.image_alt_te : event.image_alt_en}
                 title={isTe ? event.title_te : event.title_en}
                 icon={event.icon}

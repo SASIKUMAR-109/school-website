@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { createHash } from "crypto";
 import { auth } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { redirect } from "next/navigation";
@@ -68,7 +69,18 @@ export async function saveEvent(
   if (titleTe.length < 1 || titleTe.length > 100) return fail("Telugu title is required (max 100 characters).");
   if (altEn.length < 1 || altEn.length > 200) return fail("English image description is required (max 200 characters).");
   if (altTe.length < 1 || altTe.length > 200) return fail("Telugu image description is required (max 200 characters).");
-  if (!imageUrl.startsWith("/") || imageUrl.startsWith("//")) return fail("Image path must start with a single /");
+ let okCloud = false;
+    try {
+      const u = new URL(imageUrl);
+      okCloud =
+        u.protocol === "https:" &&
+        u.hostname === "res.cloudinary.com" &&
+        u.pathname.startsWith(`/${process.env.CLOUDINARY_CLOUD_NAME}/`);
+    } catch {}
+    const okLocal = imageUrl.startsWith("/") && !imageUrl.startsWith("//");
+    if (!okLocal && !okCloud) {
+      return fail("Image must be uploaded here or be a file in /public.");
+    }
   if (date) {
     const parsed = new Date(date);
     const isReal =
@@ -103,4 +115,31 @@ export async function saveEvent(
   revalidatePath("/te/events");
   revalidatePath("/admin/events");
   redirect("/admin/events");
+}
+
+export async function getUploadSignature() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) throw new Error("Unauthorized");
+
+  const apiSecret = process.env.CLOUDINARY_API_SECRET!;
+  const timestamp = Math.floor(Date.now() / 1000);
+  const params: Record<string, string | number> = {
+    allowed_formats: "jpg,png,webp",
+    folder: "events",
+    timestamp,
+  };
+  const toSign = Object.keys(params)
+    .sort()
+    .map((k) => `${k}=${params[k]}`)
+    .join("&");
+  const signature = createHash("sha1").update(toSign + apiSecret).digest("hex");
+
+  return {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME!,
+    apiKey: process.env.CLOUDINARY_API_KEY!,
+    timestamp,
+    folder: "events",
+    allowedFormats: "jpg,png,webp",
+    signature,
+  };
 }

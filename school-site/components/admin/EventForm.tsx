@@ -1,7 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
-import { saveEvent } from "@/app/admin/(protected)/events/actions";
+import { useActionState, useState } from "react";
+import { saveEvent, getUploadSignature } from "@/app/admin/(protected)/events/actions";
 import { EVENT_ICON_KEYS } from "@/lib/event-icons";
 import type { AdminEventRow } from "@/lib/events";
 
@@ -11,8 +11,47 @@ const labelClass = "mb-1 block text-sm font-medium text-gray-700";
 
 export default function EventForm({ event }: { event?: AdminEventRow }) {
   const [state, formAction, pending] = useActionState(saveEvent, {});
+
   const v = (key: string, initial: string | number | null | undefined) =>
     state.values?.[key] ?? String(initial ?? "");
+
+  const [imageUrl, setImageUrl] = useState(v("image_url", event?.image_url));
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+
+  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+      file.size > 5 * 1024 * 1024
+    ) {
+      setUploadError("Use a JPG, PNG or WebP image under 5 MB.");
+      return;
+    }
+    setUploading(true);
+    setUploadError("");
+    try {
+      const s = await getUploadSignature();
+      const body = new FormData();
+      body.append("file", file);
+      body.append("api_key", s.apiKey);
+      body.append("timestamp", String(s.timestamp));
+      body.append("folder", s.folder);
+      body.append("allowed_formats", s.allowedFormats);
+      body.append("signature", s.signature);
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${s.cloudName}/image/upload`,
+        { method: "POST", body }
+      );
+      const data = await res.json();
+      if (!res.ok || !data.secure_url) throw new Error("upload");
+      setImageUrl(data.secure_url);
+    } catch {
+      setUploadError("Upload failed. Try again.");
+    }
+    setUploading(false);
+  }
 
   return (
     <form action={formAction} className="space-y-4 rounded-2xl bg-white p-6 shadow">
@@ -35,11 +74,20 @@ export default function EventForm({ event }: { event?: AdminEventRow }) {
       </div>
 
       <div>
-        <label htmlFor="image_url" className={labelClass}>Image path (for example /hero-3.webp)</label>
+        <label htmlFor="image_file" className={labelClass}>Photo (JPG, PNG or WebP, max 5 MB)</label>
         <input
-          id="image_url" name="image_url" required
-          defaultValue={v("image_url", event?.image_url)} className={inputClass}
+          id="image_file" type="file" accept="image/jpeg,image/png,image/webp"
+          onChange={handleFile} className={inputClass}
         />
+        <input type="hidden" name="image_url" value={imageUrl} />
+        {uploading && <p className="mt-1 text-sm text-gray-600">Uploading...</p>}
+        {uploadError && (
+          <p role="alert" className="mt-1 text-sm text-red-600">{uploadError}</p>
+        )}
+        {imageUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={imageUrl} alt="Preview" className="mt-2 h-32 rounded-lg object-cover" />
+        )}
       </div>
 
       <div>
@@ -93,7 +141,7 @@ export default function EventForm({ event }: { event?: AdminEventRow }) {
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={pending || uploading}
         className="w-full rounded-lg bg-green-800 py-2 font-semibold text-white hover:bg-green-900 disabled:opacity-60"
       >
         {pending ? "Saving..." : event ? "Save changes" : "Save event"}
