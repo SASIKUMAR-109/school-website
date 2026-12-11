@@ -95,5 +95,19 @@
   "title": "School Events",
   "intro": "A glimpse of our recent activities, celebrations and achievements.",
   "empty": "No events to show yet. Please check back soon."
+},
+"Academics": {
+  "title": "Academics",
+  "intro": "Choose a class to see its subjects and official textbooks.",
+  "classN": "Class {number}",
+  "classSubjectTitle": "Class {number}: {subject}",
+  "backToClasses": "← All classes",
+  "backToSubjects": "← Subjects",
+  "emptyClass": "Subjects for this class will be added soon.",
+  "emptySubject": "Official links for this subject will be added soon.",
+  "textbook": "Textbook",
+  "notes": "Notes",
+  "openOfficial": "Open on official site",
+  "officialNote": "These links open the official Andhra Pradesh government sites in a new tab."
 }
 } 

@@ -1,14 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSubjectsForClass, isValidClass } from "@/lib/academics";
+import { getTranslations } from "next-intl/server";
 import AcademicsShell from "@/components/academics/AcademicsShell";
+import { getSubjectsForClass, isValidClass } from "@/lib/academics";
 
 export const dynamic = "force-dynamic";
-
-const t = {
-  en: { cls: "Class", back: "← All classes", empty: "Subjects for this class will be added soon." },
-  te: { cls: "తరగతి", back: "← అన్ని తరగతులు", empty: "ఈ తరగతి సబ్జెక్టులు త్వరలో జోడించబడతాయి." },
-} as const;
 
 export default async function ClassPage({
   params,
@@ -19,18 +15,18 @@ export default async function ClassPage({
   const classNo = Number(raw);
   if (!isValidClass(classNo)) notFound();
 
-  const L = locale === "te" ? t.te : t.en;
+  const t = await getTranslations({ locale, namespace: "Academics" });
   const subjects = await getSubjectsForClass(classNo);
 
   return (
     <AcademicsShell
-      title={`${L.cls} ${classNo}`}
+      title={t("classN", { number: classNo })}
       isTe={locale === "te"}
       backHref={`/${locale}/academics`}
-      backLabel={L.back}
+      backLabel={t("backToClasses")}
     >
       {subjects.length === 0 ? (
-        <p className="text-gray-700">{L.empty}</p>
+        <p className="text-gray-700">{t("emptyClass")}</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {subjects.map((s) => (
