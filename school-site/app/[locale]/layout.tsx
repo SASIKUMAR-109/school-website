@@ -33,7 +33,6 @@ export async function generateMetadata({
     metadataBase: new URL("https://sri-vidhya-nikethan.vercel.app"),
     title: { default: t("title"), template: `%s | ${t("siteName")}` },
     description: t("description"),
-    verification: { google: "LONG-CODE" },
     openGraph: {
   title: t("title"),
   description: t("description"),
