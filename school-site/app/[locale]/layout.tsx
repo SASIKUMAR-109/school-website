@@ -38,6 +38,7 @@ export async function generateMetadata({
     description: t("description"),
     siteName: t("siteName"),
     type: "website",
+    url: `/${locale}`,
     locale: locale === "te" ? "te_IN" : "en_IN",
     images: [
       {
