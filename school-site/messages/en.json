@@ -2,6 +2,11 @@
   "Site": { "name": "Sri Vidhya Nikethan",
   "address": "West\u00a0Vipparru, Pentapadu\u00a0Mandal, West\u00a0Godavari\u00a0District, Andhra\u00a0Pradesh\u00a0534165",
   "mapLinkText": "View on Google Maps" },
+  "Metadata": {
+  "siteName": "Sri Vidhya Nikethan",
+  "title": "Sri Vidhya Nikethan E.M. School, West Vipparru",
+  "description": "Admissions, academics and events at Sri Vidhya Nikethan E.M. School, West Vipparru, West Godavari District."
+},
   "Nav": {
     "home": "Home",
     "about": "About",

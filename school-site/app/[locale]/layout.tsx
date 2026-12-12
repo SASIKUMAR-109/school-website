@@ -1,5 +1,7 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { routing } from '../../i18n/routing';
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -16,6 +18,38 @@ const notoSansTelugu = Noto_Sans_Telugu({
   variable: "--font-telugu",
   display: "swap",
 })
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    metadataBase: new URL("https://sri-vidhya-nikethan.vercel.app"),
+    title: { default: t("title"), template: `%s | ${t("siteName")}` },
+    description: t("description"),
+    openGraph: {
+    title: t("title"),
+    description: t("description"),
+    siteName: t("siteName"),
+    type: "website",
+    locale: locale === "te" ? "te_IN" : "en_IN",
+    images: [
+      {
+        url: "/og-image-v2.png",
+        width: 1200,
+        height: 630,
+        alt: t("siteName"),
+      },
+    ],
+},
+  };
+}
 
 export default async function LocaleLayout({
   children,
