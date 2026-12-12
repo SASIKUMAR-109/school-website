@@ -3,8 +3,27 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import AcademicsShell from "@/components/academics/AcademicsShell";
 import { getSubjectsForClass, isValidClass } from "@/lib/academics";
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; classNo: string }>;
+}): Promise<Metadata> {
+  const { locale, classNo: raw } = await params;
+  const classNo = Number(raw);
+  if (!isValidClass(classNo)) return {};
+
+  const t = await getTranslations({ locale, namespace: "Academics" });
+  return {
+    title: t("classN", { number: classNo }),
+    description: t("intro"),
+    alternates: pageAlternates(locale, `/academics/${classNo}`),
+  };
+}
 
 export default async function ClassPage({
   params,

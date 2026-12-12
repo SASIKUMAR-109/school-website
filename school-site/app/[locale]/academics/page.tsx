@@ -2,9 +2,25 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import AcademicsShell from "@/components/academics/AcademicsShell";
 import { siteInfo } from "@/lib/site";
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Academics" });
+  return {
+    title: t("title"),
+    description: t("intro"),
+    alternates: pageAlternates(locale, "/academics"),
+  };
+}
 export default async function AcademicsPage({
   params,
 }: {

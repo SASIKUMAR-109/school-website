@@ -2,6 +2,17 @@ import {getTranslations,getLocale} from 'next-intl/server';
 import HeroSlides from '@/components/HeroSlides';
 import {Link} from '@/i18n/navigation';
 import {GraduationCap,ArrowRight} from 'lucide-react';
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: pageAlternates(locale, "") };
+}
 
 export default async function HomePage() {
   const thero = await getTranslations('hero')

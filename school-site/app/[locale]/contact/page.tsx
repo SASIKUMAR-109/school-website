@@ -3,7 +3,22 @@ import {siteInfo,whatsappNumber} from '@/lib/site';
 import {MapPin, Phone, Mail , Navigation} from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import { FaWhatsapp } from "react-icons/fa";
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Contact" });
+  return {
+    title: t("title"),
+    description: t("intro"),
+    alternates: pageAlternates(locale, "/contact"),
+  };
+}
 
 export default async function ContactPage() {
   const t = await getTranslations('Contact');

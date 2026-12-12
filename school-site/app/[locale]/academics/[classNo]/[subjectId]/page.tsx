@@ -7,8 +7,33 @@ import {
   getSubjectsForClass,
   isValidClass,
 } from "@/lib/academics";
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; classNo: string; subjectId: string }>;
+}): Promise<Metadata> {
+  const { locale, classNo: c, subjectId: s } = await params;
+  const classNo = Number(c);
+  const subjectId = Number(s);
+  if (!isValidClass(classNo) || !Number.isInteger(subjectId)) return {};
+
+  const subject = await getSubjectById(subjectId);
+  if (!subject) return {};
+
+  const t = await getTranslations({ locale, namespace: "Academics" });
+  const name = locale === "te" ? subject.nameTe : subject.nameEn;
+
+  return {
+    title: t("classSubjectTitle", { number: classNo, subject: name }),
+    description: t("officialNote"),
+    alternates: pageAlternates(locale, `/academics/${classNo}/${subjectId}`),
+  };
+}
 
 export default async function SubjectPage({
   params,

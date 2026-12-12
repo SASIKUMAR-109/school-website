@@ -3,6 +3,22 @@ import PageHeader from "@/components/PageHeader";
 import EventCard from "@/components/EventCard";
 import { getPublishedEvents } from "@/lib/events";
 import { cardImage } from "@/lib/cloudinary";
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Events" });
+  return {
+    title: t("title"),
+    description: t("intro"),
+    alternates: pageAlternates(locale, "/events"),
+  };
+}
 
 export default async function EventsPage(){
   const locale =await getLocale()

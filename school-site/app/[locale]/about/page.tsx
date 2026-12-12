@@ -11,6 +11,22 @@ import {
   Target,
   ChevronDown
 } from 'lucide-react';
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "About" });
+  return {
+    title: t("title"),
+    description: t("introBody"),
+    alternates: pageAlternates(locale, "/about"),
+  };
+}
 
 export default async function AboutPage() {
   const t = await getTranslations('About');

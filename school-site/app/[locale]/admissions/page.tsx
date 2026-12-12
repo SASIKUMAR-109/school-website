@@ -4,6 +4,22 @@ import PageHeader from '@/components/PageHeader';
 import AdmissionForm from '@/components/AdmissionForm';
 import {MessageSquareText ,Inbox ,Phone} from 'lucide-react';
 import { FaWhatsapp } from "react-icons/fa";
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Admissions" });
+  return {
+    title: t("title"),
+    description: t("intro"),
+    alternates: pageAlternates(locale, "/admissions"),
+  };
+}
 
 export default async function AdmissionsPage() {
   const t = await getTranslations('Admissions');
