@@ -33,21 +33,21 @@ export async function generateMetadata({
     metadataBase: new URL("https://sri-vidhya-nikethan.vercel.app"),
     title: { default: t("title"), template: `%s | ${t("siteName")}` },
     description: t("description"),
+    verification: { google: "LONG-CODE" },
     openGraph: {
-    title: t("title"),
-    description: t("description"),
-    siteName: t("siteName"),
-    type: "website",
-    url: `/${locale}`,
-    locale: locale === "te" ? "te_IN" : "en_IN",
-    images: [
-      {
-        url: "/og-image-v2.png",
-        width: 1200,
-        height: 630,
-        alt: t("siteName"),
-      },
-    ],
+  title: t("title"),
+  description: t("description"),
+  siteName: t("siteName"),
+  type: "website",
+  locale: locale === "te" ? "te_IN" : "en_IN",
+  images: [
+    {
+      url: "/og-image-v2.png",
+      width: 1200,
+      height: 630,
+      alt: t("siteName"),
+    },
+  ],
 },
   };
 }
