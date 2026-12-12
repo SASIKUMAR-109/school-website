@@ -1,4 +1,5 @@
-export const SITE_URL = "https://sri-vidhya-nikethan.vercel.app";
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sri-vidhya-nikethan.vercel.app";
 
 export function pageAlternates(locale: string, path: string) {
   return {

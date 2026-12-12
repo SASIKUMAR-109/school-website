@@ -7,6 +7,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "../globals.css";
 import {Noto_Sans,Noto_Sans_Telugu} from 'next/font/google';
+import { SITE_URL } from "@/lib/seo";
+
 const notoSans = Noto_Sans({
   subsets: ["latin"],
   variable: "--font-latin",
@@ -30,7 +32,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
-    metadataBase: new URL("https://sri-vidhya-nikethan.vercel.app"),
+    metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: `%s | ${t("siteName")}` },
     description: t("description"),
     openGraph: {
