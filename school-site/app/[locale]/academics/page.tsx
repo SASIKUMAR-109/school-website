@@ -4,7 +4,7 @@ import AcademicsShell from "@/components/academics/AcademicsShell";
 import { siteInfo } from "@/lib/site";
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/seo";
-
+import { ArrowRight } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 
@@ -39,9 +39,10 @@ export default async function AcademicsPage({
           <li key={c}>
             <Link
               href={`/${locale}/academics/${c}`}
-              className="block rounded-xl border border-gray-200 bg-white p-6 text-center text-xl font-semibold text-primary shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
+              className="group flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white p-6 text-xl font-semibold text-primary shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
             >
-              {t("classN", { number: c })}
+              <span>{t("classN", { number: c })}</span>
+              <ArrowRight className="size-5 shrink-0 text-accent transition-transform group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
             </Link>
           </li>
         ))}

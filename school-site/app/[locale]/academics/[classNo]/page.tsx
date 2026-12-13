@@ -5,6 +5,7 @@ import AcademicsShell from "@/components/academics/AcademicsShell";
 import { getSubjectsForClass, isValidClass } from "@/lib/academics";
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/seo";
+import { ArrowRight } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -39,11 +40,15 @@ export default async function ClassPage({
 
   return (
     <AcademicsShell
-      title={t("classN", { number: classNo })}
-      isTe={locale === "te"}
-      backHref={`/${locale}/academics`}
-      backLabel={t("backToClasses")}
-    >
+        title={t("classN", { number: classNo })}
+        isTe={locale === "te"}
+        backHref={`/${locale}/academics`}
+        backLabel={t("backToClasses")}
+        crumbs={[
+          { label: t("title"), href: `/${locale}/academics` },
+          { label: t("classN", { number: classNo }) },
+        ]}
+>
       {subjects.length === 0 ? (
         <p className="text-gray-700">{t("emptyClass")}</p>
       ) : (
@@ -52,9 +57,10 @@ export default async function ClassPage({
             <li key={s.id}>
               <Link
                 href={`/${locale}/academics/${classNo}/${s.id}`}
-                className="block rounded-xl border border-gray-200 bg-white p-5 text-lg font-medium leading-relaxed text-primary shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white p-5 text-lg font-medium leading-relaxed text-primary shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
               >
-                {locale === "te" ? s.nameTe : s.nameEn}
+                <span>{locale === "te" ? s.nameTe : s.nameEn}</span>
+                <ArrowRight className="size-5 shrink-0 text-accent transition-transform group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
               </Link>
             </li>
           ))}

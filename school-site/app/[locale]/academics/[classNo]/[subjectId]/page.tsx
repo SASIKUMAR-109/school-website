@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ExternalLink } from "lucide-react";
 import AcademicsShell from "@/components/academics/AcademicsShell";
 import {
   getResourcesForSubject,
@@ -54,16 +55,19 @@ export default async function SubjectPage({
   const resources = await getResourcesForSubject(classNo, subjectId);
   const t = await getTranslations({ locale, namespace: "Academics" });
   const isTe = locale === "te";
+  const subjectName = isTe ? subject.nameTe : subject.nameEn;
 
   return (
     <AcademicsShell
-      title={t("classSubjectTitle", {
-        number: classNo,
-        subject: isTe ? subject.nameTe : subject.nameEn,
-      })}
+      title={t("classSubjectTitle", { number: classNo, subject: subjectName })}
       isTe={isTe}
       backHref={`/${locale}/academics/${classNo}`}
       backLabel={t("backToSubjects")}
+      crumbs={[
+        { label: t("title"), href: `/${locale}/academics` },
+        { label: t("classN", { number: classNo }), href: `/${locale}/academics/${classNo}` },
+        { label: subjectName },
+      ]}
     >
       {resources.length === 0 ? (
         <p className="text-gray-700">{t("emptySubject")}</p>
@@ -87,9 +91,10 @@ export default async function SubjectPage({
                   href={r.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {t("openOfficial")}
+                  <ExternalLink className="size-4" aria-hidden="true" />
                 </a>
               </li>
             ))}
