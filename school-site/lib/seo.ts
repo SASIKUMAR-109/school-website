@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sri-vidhya-nikethan.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sri-vidhya-nikethan.netlify.app";
 
 export function pageAlternates(locale: string, path: string) {
   return {
